@@ -202,6 +202,16 @@
 .cup-card p { color: var(--muted); }
 .cup-card .btn-disabled { margin-top: 4px; }
 .cup-card-cat { width: min(60%, 220px); margin: 0 auto; }
+
+/* 12 月獎品 */
+.cup-prize-grid { display: grid; gap: 14px; margin-top: 4px; text-align: left; }
+.cup-prize-set { padding: 14px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; }
+.cup-prize-set h4 { font-size: 1.0625rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; column-gap: .5em; }
+.cup-prize-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cup-prize-list li { display: grid; grid-template-columns: 4em 1fr; gap: 6px; align-items: start; }
+.cup-rank { font-weight: 700; color: var(--orange-ink); white-space: nowrap; }
+.cup-prize-no { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.cup-prize-note { margin-top: 10px; font-size: .875rem; }
 .cup-practice .cup-practice-art { width: min(88%, 320px); }
 
 /* ---------- 每月賽事 ---------- */
@@ -351,7 +361,11 @@
   .cup-rules { grid-template-columns: 1.2fr .8fr; gap: 40px; }
   .cup-rules-art img { width: min(100%, 420px); }
 
-  .cup-signup { grid-template-columns: 1.2fr .8fr; }
+  .cup-signup { grid-template-columns: 1fr; }
+  .cup-prize-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .cup-card.cup-prizes { grid-template-columns: 110px 1fr; }
+  .cup-prizes .cup-prize-set { padding: 12px 14px; }
+  .cup-prizes .cup-prize-list li { grid-template-columns: 3.6em 1fr; }
   .cup-monthly { grid-template-columns: 1.25fr .75fr; align-items: stretch; }
   .cup-card.cup-monthly-main { display: flex; flex-direction: column; justify-content: center; padding: 28px 32px; }
   .cup-card.cup-practice { grid-template-columns: 1fr; gap: 12px; text-align: center; }
