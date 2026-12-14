@@ -613,6 +613,7 @@ a { color: inherit; }
 .price-plans .price-next-amount { font-size: clamp(1.5rem, 6.8vw, 2.25rem); }
 .price-plans + .price-note { margin-top: 12px; }
 .price-plans .price-next-cond { font-size: .8125rem; }
+.price-plans .price-early { grid-column: 1 / -1; }
 .price-included {
   padding-top: 18px;
   border-top: 2px dashed rgba(245, 241, 232, .5);
