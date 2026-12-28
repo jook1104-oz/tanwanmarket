@@ -118,7 +118,7 @@
 }
 .cup-stat h4 { margin: 0 0 4px; font-size: 1.25rem; }
 .cup-entry-groups { display: grid; gap: 22px; }
-.cup-entry-group { display: grid; gap: 12px; }
+.cup-entry-group { display: grid; gap: 12px; grid-template-rows: auto 1fr; }
 .cup-entry-label {
   justify-self: start;
   margin: 0;
@@ -203,7 +203,7 @@
 .cup-card .btn-disabled { margin-top: 4px; }
 .cup-card-cat { width: min(60%, 220px); margin: 0 auto; }
 
-/* 12 月獎品 */
+/* 獎品 */
 .cup-prize-grid { display: grid; gap: 14px; margin-top: 4px; text-align: left; }
 .cup-prize-set { padding: 14px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; }
 .cup-prize-set h4 { font-size: 1.0625rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; column-gap: .5em; }
@@ -226,6 +226,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+.cup-monthly-types.cup-monthly-single { grid-template-columns: 1fr; }
 .cup-monthly-types li {
   display: flex;
   flex-direction: column;
