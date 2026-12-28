@@ -118,7 +118,7 @@
 }
 .cup-stat h4 { margin: 0 0 4px; font-size: 1.25rem; }
 .cup-entry-groups { display: grid; gap: 22px; }
-.cup-entry-group { display: grid; gap: 12px; }
+.cup-entry-group { display: grid; gap: 12px; grid-template-rows: auto 1fr; }
 .cup-entry-label {
   justify-self: start;
   margin: 0;
@@ -226,6 +226,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+.cup-monthly-types.cup-monthly-single { grid-template-columns: 1fr; }
 .cup-monthly-types li {
   display: flex;
   flex-direction: column;
