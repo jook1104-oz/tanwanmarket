@@ -367,10 +367,12 @@
   .cup-rules-art img { width: min(100%, 420px); }
 
   .cup-signup { grid-template-columns: 1fr; }
-  .cup-prize-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .cup-card.cup-prizes { grid-template-columns: 110px 1fr; }
-  .cup-prizes .cup-prize-set { padding: 12px 14px; }
-  .cup-prizes .cup-prize-list li { grid-template-columns: 3.6em 1fr; }
+  .cup-prizes .cup-prize-set { padding: 0; background: none; border: 0; border-radius: 0; }
+  .cup-prizes .cup-prize-list { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cup-prizes .cup-prize-list li { grid-template-columns: 1fr; align-content: start; gap: 4px; padding: 14px 14px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; }
+  .cup-prizes .cup-prize-list li:first-child { background: var(--orange); }
+  .cup-prizes .cup-prize-list li:first-child .cup-rank { color: var(--ink); }
+  .cup-prizes .cup-prize-no { font-size: 1.25rem; }
   .cup-monthly { grid-template-columns: 1.25fr .75fr; align-items: stretch; }
   .cup-card.cup-monthly-main { display: flex; flex-direction: column; justify-content: center; padding: 28px 32px; }
   .cup-card.cup-practice { grid-template-columns: 1fr; gap: 12px; text-align: center; }
