@@ -306,8 +306,6 @@
 .cup-monthly-tip { margin-top: 2px; padding: 0 10px; background: var(--orange); color: var(--ink); border-radius: 999px; font-weight: 900; font-size: .875rem; }
 .cup-monthly-detail { margin-top: 4px; font-size: .9375rem; line-height: 1.5; }
 @media (max-width: 639px) {
-  .cup-days li { padding: 10px 4px; }
-  .cup-day-group { font-size: 1.125rem; }
   .cup-monthly-types { grid-template-columns: 1fr; }
   .cup-entry-stats { gap: 12px; }
   .cup-entry-stats .cup-stat { padding: 16px 8px; border-radius: 20px; }
