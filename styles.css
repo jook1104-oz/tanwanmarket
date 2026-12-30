@@ -1014,13 +1014,13 @@ a { color: inherit; }
 
 /* =========================================================
    一月新年版（只套用首頁 body.january；/cup/ 不受影響）
-   插畫只用同一套「一月官網素材包」；顏色只用午夜藍、金、橘、奶油白
+   插畫只用同一套「一月官網素材包」；底色只用奶油白與淺米，重點用橘與品牌黑，金色只點綴；藍色只留在插畫裡
    換季時：改 index.html 的 body class 與 assets/january/ 的圖
    ========================================================= */
 .january {
-  --night: #04112B;
   --gold: #FFC72E;
   --cream: #FEF4E4;
+  --sand: #F6E8D0;
   --gold-soft: #FFE6A6;
   --paper: var(--cream);
   background: var(--cream);
@@ -1040,16 +1040,15 @@ a { color: inherit; }
 /* 主視覺：官網橫幅站在奶油色地平線上 */
 .january .hero { padding: 0 0 8px; }
 .january .hero::after { content: none; }
-.hero-scene { background: var(--night); }
-.hero-scene img { width: 100%; max-width: 1280px; margin: 0 auto; }
+.hero-scene img { width: 100%; }
 .january .hero-inner { padding-top: 24px; }
 .january .hero-title {
   position: relative;
   width: fit-content;
   margin: -64px auto 14px;
   padding: 6px 22px;
-  background: var(--night);
-  border: 3px solid var(--gold);
+  background: var(--ink);
+  border: 3px solid var(--cream);
   border-radius: 20px;
 }
 .january .hero-title img { width: min(62vw, 280px); margin: 0; }
@@ -1072,22 +1071,21 @@ a { color: inherit; }
 
 /* 段落標題：金色底線 */
 .january .section-head h2 {
-  background: linear-gradient(var(--gold), var(--gold)) no-repeat center 94% / calc(100% - .8em) .28em;
+  background: linear-gradient(var(--orange), var(--orange)) no-repeat center 100% / 2.2em 4px;
+  padding-bottom: .2em;
 }
 .january .section-head h2::before,
 .january .section-head h2::after { content: none; }
 
-/* 區塊底色：奶油白、淡金、午夜藍，不再用虛線分隔 */
-.january .section-alt { background: var(--gold-soft); border: 0; }
-.january .vendors-why { background: var(--night); color: var(--cream); border: 0; }
-.january .vendors-why .eyebrow { color: var(--gold); }
-.january .vendors-why .section-head h2 { background: none; color: var(--gold); }
+/* 區塊底色：奶油白與淺米交替 */
+.january .section-alt { background: var(--sand); border: 0; }
+.january .vendors-why { background: none; border: 0; }
 
 /* 市集介紹 */
 .january .vendor-card,
 .january .vendor-card:nth-child(even) { padding: 16px 12px 18px; transform: none; }
 .january .vendor-card img { aspect-ratio: 1 / 1; }
-.january .vendor-label { margin-top: 10px; background: var(--gold); font-size: 1.0625rem; }
+.january .vendor-label { margin-top: 10px; font-size: 1.0625rem; }
 .january .feature { border-style: solid; box-shadow: var(--shadow); }
 .january .feature-art img { width: min(66%, 260px); }
 
@@ -1097,29 +1095,18 @@ a { color: inherit; }
 .january .map-link::before { content: none; }
 
 /* 給攤商 */
-.january .vendors-why-cat { width: min(74%, 270px); padding: 18px 22px; background: var(--gold-soft); border-radius: 24px; }
-.january .vendors-why-card {
-  background: var(--cream);
-  color: var(--ink);
-  box-shadow: 6px 6px 0 var(--orange);
-}
-.january .vendors-why-card strong { color: var(--orange-ink); }
-.january .vendors-why .btn { color: var(--ink); box-shadow: 4px 4px 0 var(--orange); }
+.january .vendors-why-cat { width: min(74%, 270px); }
 
 /* 招募類型 */
 .january .recruit-card { justify-content: flex-start; }
 .recruit-art { width: min(64%, 250px); margin: 0 auto 20px; }
 
 /* 費用 */
-.january .price-card { background: var(--night); }
-.january .price-next-amount { color: var(--gold); }
-.january .check-list li::before { color: var(--gold); }
 .january .schedule { border-style: solid; box-shadow: var(--shadow); }
 
 /* FAQ、報名區、頁尾 */
 .faq-art { width: min(62%, 270px); margin: -8px auto 20px; }
 .january .signup-cat { width: min(72%, 280px); padding-bottom: 20px; }
-.january .site-footer { background: var(--night); }
 
 /* 報名區：信箱提醒 */
 .mail-note {
@@ -1156,6 +1143,13 @@ a { color: inherit; }
 }
 
 @media (min-width: 760px) {
+  .january .hero-inner { padding-top: 38px; }
+  .hero-scene { max-width: 1120px; margin: 0 auto; padding: 24px 20px 0; }
+  .hero-scene img {
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
   /* 橫幅本身已有字標，標題只留給讀屏軟體 */
   .january .hero-title {
     position: absolute;
