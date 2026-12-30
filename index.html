@@ -485,12 +485,24 @@
   </footer>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "302a97451fe84f3eb3d9311da817dd69"}'></script><!-- End Cloudflare Web Analytics -->
   <script>
+    // 部分 App 內建瀏覽器不開放剪貼簿，改用選取文字複製；再不行就選好信箱讓人長按複製
+    function copyBySelect(el) {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { return document.execCommand('copy'); } catch (e) { return false; }
+    }
     document.querySelectorAll('[data-copy]').forEach(function (b) {
+      function show(ok) {
+        b.textContent = ok ? '已複製' : '已選取，請長按複製';
+        setTimeout(function () { b.textContent = '複製信箱'; }, 2500);
+      }
+      function fallback() { show(copyBySelect(b.previousElementSibling)); }
       b.addEventListener('click', function () {
-        navigator.clipboard.writeText(b.dataset.copy).then(function () {
-          b.textContent = '已複製';
-          setTimeout(function () { b.textContent = '複製信箱'; }, 2000);
-        });
+        if (!navigator.clipboard) return fallback();
+        navigator.clipboard.writeText(b.dataset.copy).then(function () { show(true); }, fallback);
       });
     });
   </script>
