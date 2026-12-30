@@ -1013,65 +1013,74 @@ a { color: inherit; }
 }
 
 /* =========================================================
-   聖誕版（只套用首頁 body.xmas；/cup/ 不受影響）
-   聖誕節後：拿掉 index.html 的 class="xmas" 並換回原圖即可
+   一月新年版（只套用首頁 body.january；/cup/ 不受影響）
+   換季時：改 index.html 的 body class 與 assets/january/ 的圖
    ========================================================= */
-.xmas {
-  --xmas-red: #C23B2E;
-  --xmas-green: #2F6B45;
+.january {
+  --night: #081124;
+  --gold: #F6B93B;
 }
-/* 少量紅綠點綴：主視覺波浪改綠、區塊分隔線上綠下紅 */
-.xmas .hero::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%232F6B45' stroke-width='2.5'/%3E%3C/svg%3E");
+/* 主視覺：午夜藍夜空，插畫底色與區塊相同 */
+.january .hero {
+  background: var(--night);
+  color: var(--paper);
 }
-.xmas .section-alt {
-  border-top-color: var(--xmas-green);
-  border-bottom-color: var(--xmas-red);
+.january .hero::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7 V14 H0 Z' fill='%23F5F1E8'/%3E%3C/svg%3E");
 }
-.xmas .hero-burst-2 { color: var(--xmas-red); }
+.january .hero-sub { color: #D5D9E4; }
+.january .hero-facts li { color: var(--ink); }
+.january .hero .btn { box-shadow: 4px 4px 0 var(--gold); }
+.january .hero .btn:hover { box-shadow: 6px 6px 0 var(--gold); }
+.january .hero .btn:active { box-shadow: 1px 1px 0 var(--gold); }
+.january .hero-art { width: min(100%, 440px); }
+.january .hero-art::before { content: none; }
+.january .hero-art img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
 
-/* 主視覺：4:3 橫式插畫 */
-.xmas .hero-art { width: min(94%, 440px); }
-.xmas .hero-art::before {
-  inset: auto;
-  left: 18%;
-  top: 4%;
-  width: 64%;
-  aspect-ratio: 1 / 1;
+/* 區塊分隔線：午夜藍、香檳金 */
+.january .section-alt {
+  border-top-color: var(--night);
+  border-bottom-color: var(--gold);
 }
+
+/* 緊接在 section-alt 後面，已有金色線，不重複畫 */
+.january .section-alt + .vendors-why { border-top: 0; }
 
 /* 小配件：段落標題旁的角落點綴，不擋文字 */
-.xmas .section-head { position: relative; }
-.xmas-deco { position: absolute; pointer-events: none; }
-.xmas .section-head .xmas-deco {
+.january .section-head { position: relative; }
+.season-deco { position: absolute; pointer-events: none; }
+.january .section-head .season-deco {
   top: -52px;
-  width: 46px;
+  width: 52px;
 }
-.xmas .xmas-deco-right { right: 2%; transform: rotate(10deg); }
-.xmas .xmas-deco-left { left: 2%; transform: rotate(-10deg); }
-.xmas .hero-art .xmas-deco-hero {
-  position: absolute;
-  top: -4%;
-  left: 0;
-  width: 17%;
-  transform: rotate(-16deg);
+.january .season-deco-right { right: 2%; transform: rotate(10deg); }
+.january .season-deco-left { left: 2%; transform: rotate(-10deg); }
+
+/* 市集介紹、給攤商、報名區、FAQ 插畫 */
+.january .vendor-card img { aspect-ratio: 4 / 3; }
+.january .feature-art img { width: min(100%, 400px); }
+.january .info-art img { width: min(74%, 320px); }
+.january .vendors-why-cat { width: min(90%, 360px); }
+.january .signup-cat {
+  width: min(100%, 400px);
+  margin-bottom: 20px;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
 }
-
-/* 市集介紹：攤位卡改 4:3 */
-.xmas .vendor-card img { aspect-ratio: 4 / 3; }
-
-/* 給攤商、報名區、FAQ 插畫 */
-.xmas .vendors-why-cat { width: min(80%, 320px); }
-.xmas .signup-cat { width: min(88%, 360px); }
 .faq-art { width: min(80%, 340px); margin: -8px auto 24px; }
 
 @media (min-width: 960px) {
-  .xmas .hero-art { max-width: 560px; }
-  .xmas .section-head .xmas-deco { top: -30px; width: 76px; }
-  .xmas .xmas-deco-right { right: calc(50% - 360px); }
-  .xmas .xmas-deco-left { left: calc(50% - 360px); }
-  .xmas .vendors-why-intro { grid-template-columns: 1fr 320px; }
-  .xmas .vendors-why-cat { width: 100%; }
-  .xmas .signup-body { grid-template-columns: 1.15fr .85fr; }
-  .xmas .signup-cat { width: 100%; align-self: end; }
+  .january .hero-inner { grid-template-columns: 1fr 1fr; }
+  .january .hero-art { width: 100%; max-width: 600px; }
+  .january .info-art img { width: min(90%, 420px); }
+  .january .section-head .season-deco { top: -30px; width: 84px; }
+  .january .season-deco-right { right: calc(50% - 360px); }
+  .january .season-deco-left { left: calc(50% - 360px); }
+  .january .vendors-why-intro { grid-template-columns: 1fr 360px; }
+  .january .vendors-why-cat { width: 100%; }
+  .january .signup-body { grid-template-columns: 1.15fr .85fr; column-gap: 32px; }
+  .january .signup-cat { width: 100%; }
 }
