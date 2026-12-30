@@ -1013,65 +1013,186 @@ a { color: inherit; }
 }
 
 /* =========================================================
-   聖誕版（只套用首頁 body.xmas；/cup/ 不受影響）
-   聖誕節後：拿掉 index.html 的 class="xmas" 並換回原圖即可
+   一月新年版（只套用首頁 body.january；/cup/ 不受影響）
+   插畫只用同一套「一月官網素材包」；顏色只用午夜藍、金、橘、奶油白
+   換季時：改 index.html 的 body class 與 assets/january/ 的圖
    ========================================================= */
-.xmas {
-  --xmas-red: #C23B2E;
-  --xmas-green: #2F6B45;
+.january {
+  --night: #04112B;
+  --gold: #FFC72E;
+  --cream: #FEF4E4;
+  --gold-soft: #FFE6A6;
+  --paper: var(--cream);
+  background: var(--cream);
 }
-/* 少量紅綠點綴：主視覺波浪改綠、區塊分隔線上綠下紅 */
-.xmas .hero::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%232F6B45' stroke-width='2.5'/%3E%3C/svg%3E");
-}
-.xmas .section-alt {
-  border-top-color: var(--xmas-green);
-  border-bottom-color: var(--xmas-red);
-}
-.xmas .hero-burst-2 { color: var(--xmas-red); }
+.january h2,
+.january h3,
+.january .hero-tagline,
+.january .vendor-label,
+.january .info-item dt,
+.january .sticker,
+.january .line-card-title { font-family: var(--font-body); font-weight: 900; }
+.january .section { padding-block: 72px; }
 
-/* 主視覺：4:3 橫式插畫 */
-.xmas .hero-art { width: min(94%, 440px); }
-.xmas .hero-art::before {
-  inset: auto;
-  left: 18%;
-  top: 4%;
-  width: 64%;
-  aspect-ratio: 1 / 1;
+/* 頁首 */
+.january .site-header { background: var(--cream); border-bottom: 3px solid var(--ink); }
+
+/* 主視覺：官網橫幅站在奶油色地平線上 */
+.january .hero { padding: 0 0 8px; }
+.january .hero::after { content: none; }
+.hero-scene { background: var(--night); }
+.hero-scene img { width: 100%; max-width: 1280px; margin: 0 auto; }
+.january .hero-inner { padding-top: 24px; }
+.january .hero-title {
+  position: relative;
+  width: fit-content;
+  margin: -64px auto 14px;
+  padding: 6px 22px;
+  background: var(--night);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+}
+.january .hero-title img { width: min(62vw, 280px); margin: 0; }
+.hero-recruit {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 16px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.january .hero-tagline { margin-top: 0; }
+.january .hero-tagline::after { content: none; }
+.january .hero-facts li { border-style: solid; }
+
+/* 西門盃 */
+.january .cup-promo-cat { width: min(74%, 270px); padding-bottom: 14px; }
+
+/* 段落標題：金色底線 */
+.january .section-head h2 {
+  background: linear-gradient(var(--gold), var(--gold)) no-repeat center 94% / calc(100% - .8em) .28em;
+}
+.january .section-head h2::before,
+.january .section-head h2::after { content: none; }
+
+/* 區塊底色：奶油白、淡金、午夜藍，不再用虛線分隔 */
+.january .section-alt { background: var(--gold-soft); border: 0; }
+.january .vendors-why { background: var(--night); color: var(--cream); border: 0; }
+.january .vendors-why .eyebrow { color: var(--gold); }
+.january .vendors-why .section-head h2 { background: none; color: var(--gold); }
+
+/* 市集介紹 */
+.january .vendor-card,
+.january .vendor-card:nth-child(even) { padding: 16px 12px 18px; transform: none; }
+.january .vendor-card img { aspect-ratio: 1 / 1; }
+.january .vendor-label { margin-top: 10px; background: var(--gold); font-size: 1.0625rem; }
+.january .feature { border-style: solid; box-shadow: var(--shadow); }
+.january .feature-art img { width: min(66%, 260px); }
+
+/* 時間與地點 */
+.january .info-art img { width: min(70%, 300px); }
+.january .map-link { text-decoration-style: solid; }
+.january .map-link::before { content: none; }
+
+/* 給攤商 */
+.january .vendors-why-cat { width: min(74%, 270px); padding: 18px 22px; background: var(--gold-soft); border-radius: 24px; }
+.january .vendors-why-card {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--orange);
+}
+.january .vendors-why-card strong { color: var(--orange-ink); }
+.january .vendors-why .btn { color: var(--ink); box-shadow: 4px 4px 0 var(--orange); }
+
+/* 招募類型 */
+.january .recruit-card { justify-content: flex-start; }
+.recruit-art { width: min(64%, 250px); margin: 0 auto 20px; }
+
+/* 費用 */
+.january .price-card { background: var(--night); }
+.january .price-next-amount { color: var(--gold); }
+.january .check-list li::before { color: var(--gold); }
+.january .schedule { border-style: solid; box-shadow: var(--shadow); }
+
+/* FAQ、報名區、頁尾 */
+.faq-art { width: min(62%, 270px); margin: -8px auto 20px; }
+.january .signup-cat { width: min(72%, 280px); padding-bottom: 20px; }
+.january .site-footer { background: var(--night); }
+
+/* 報名區：信箱提醒 */
+.mail-note {
+  position: relative;
+  margin: 92px 0 24px;
+  padding: 20px 18px 18px;
+  background: var(--gold-soft);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.mail-note-cat { position: absolute; right: 16px; bottom: calc(100% - 12px); width: 118px; }
+.signup-text .mail-note p { margin: 0 0 12px; color: var(--ink); }
+.signup-text .mail-note .mail-note-title { font-size: 1.375rem; font-weight: 900; line-height: 1.35; }
+.signup-text .mail-note .mail-note-address {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+}
+.mail-note-address a { color: var(--ink); font-weight: 900; }
+.mail-note-copy {
+  min-height: 44px;
+  padding: 6px 16px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-/* 小配件：段落標題旁的角落點綴，不擋文字 */
-.xmas .section-head { position: relative; }
-.xmas-deco { position: absolute; pointer-events: none; }
-.xmas .section-head .xmas-deco {
-  top: -52px;
-  width: 46px;
+@media (min-width: 760px) {
+  /* 橫幅本身已有字標，標題只留給讀屏軟體 */
+  .january .hero-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
-.xmas .xmas-deco-right { right: 2%; transform: rotate(10deg); }
-.xmas .xmas-deco-left { left: 2%; transform: rotate(-10deg); }
-.xmas .hero-art .xmas-deco-hero {
-  position: absolute;
-  top: -4%;
-  left: 0;
-  width: 17%;
-  transform: rotate(-16deg);
-}
-
-/* 市集介紹：攤位卡改 4:3 */
-.xmas .vendor-card img { aspect-ratio: 4 / 3; }
-
-/* 給攤商、報名區、FAQ 插畫 */
-.xmas .vendors-why-cat { width: min(80%, 320px); }
-.xmas .signup-cat { width: min(88%, 360px); }
-.faq-art { width: min(80%, 340px); margin: -8px auto 24px; }
-
 @media (min-width: 960px) {
-  .xmas .hero-art { max-width: 560px; }
-  .xmas .section-head .xmas-deco { top: -30px; width: 76px; }
-  .xmas .xmas-deco-right { right: calc(50% - 360px); }
-  .xmas .xmas-deco-left { left: calc(50% - 360px); }
-  .xmas .vendors-why-intro { grid-template-columns: 1fr 320px; }
-  .xmas .vendors-why-cat { width: 100%; }
-  .xmas .signup-body { grid-template-columns: 1.15fr .85fr; }
-  .xmas .signup-cat { width: 100%; align-self: end; }
+  .january .section { padding-block: 88px; }
+  .january .hero-inner { display: block; }
+  .january .hero-text {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 40px;
+    align-items: center;
+    text-align: left;
+  }
+  .hero-recruit { grid-area: 1 / 1; justify-self: start; }
+  .january .hero-tagline { grid-area: 2 / 1; }
+  .january .hero-sub { grid-area: 3 / 1; margin: 0; }
+  .january .hero-facts { grid-area: 4 / 1 / 5 / 3; margin: 18px 0 0; }
+  .january .hero-actions { grid-area: 1 / 2 / 4 / 3; flex-wrap: nowrap; }
+  .january .hero-actions .btn { padding-inline: 26px; white-space: nowrap; }
+  .january .cup-promo-cat { width: 100%; }
+  .january .vendors-why-intro { grid-template-columns: 1fr 260px; }
+  .january .vendors-why-cat { width: 100%; }
+  .january .info-art img { width: min(90%, 380px); }
+  .recruit-body { display: grid; grid-template-columns: 250px 1fr; gap: 32px; align-items: center; }
+  .recruit-art { width: 100%; margin: 0; }
+  .january .signup-body { grid-template-columns: 1.4fr .6fr; column-gap: 40px; }
+  .january .signup-cat { width: 100%; align-self: center; }
+  .signup-text .mail-note .mail-note-address { justify-content: flex-start; }
+  .mail-note { margin-top: 28px; padding-right: 176px; }
+  .mail-note-cat { bottom: 18px; right: 18px; width: 146px; }
 }
