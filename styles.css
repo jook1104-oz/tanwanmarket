@@ -1013,9 +1013,9 @@ a { color: inherit; }
 }
 
 /* =========================================================
-   一月新年版（只套用首頁 body.january；/cup/ 不受影響）
+   一月新年版（首頁與 /cup/ 的 body.january；/cup/ 專用的寫在 cup/cup.css 最後）
    插畫只用同一套「一月官網素材包」；底色只用奶油白與淺米，重點用橘與品牌黑，金色只點綴；藍色只留在插畫裡
-   換季時：改 index.html 的 body class 與 assets/january/ 的圖
+   換季時：改兩頁的 body class 與 assets/january/ 的圖
    ========================================================= */
 .january {
   --gold: #FFC72E;
@@ -1040,7 +1040,7 @@ a { color: inherit; }
 /* 主視覺：官網橫幅站在奶油色地平線上 */
 .january .hero { padding: 0 0 8px; }
 .january .hero::after { content: none; }
-.hero-scene img { width: 100%; }
+.hero-scene img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 22% 50%; }
 .january .hero-inner { padding-top: 24px; }
 .january .hero-title {
   position: relative;
@@ -1144,8 +1144,9 @@ a { color: inherit; }
 
 @media (min-width: 760px) {
   .january .hero-inner { padding-top: 38px; }
-  .hero-scene { max-width: 1120px; margin: 0 auto; padding: 24px 20px 0; }
+  .hero-scene { max-width: 1480px; margin: 0 auto; padding: 20px 32px 0 24px; }
   .hero-scene img {
+    aspect-ratio: auto;
     border: 3px solid var(--ink);
     border-radius: 28px;
     box-shadow: 8px 8px 0 var(--ink);

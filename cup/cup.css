@@ -382,3 +382,27 @@
   .cup-signup-actions .btn { width: auto; }
   .cup-card-cat { width: 100%; }
 }
+
+/* =========================================================
+   一月新年版（body.january）：和首頁同一套底色、標題、框線與插畫
+   ========================================================= */
+.january .cup-hero { padding: 28px 0 24px; }
+.january .cup-hero::after { content: none; }
+.january .cup-sub,
+.january .cup-entry-label,
+.january .cup-day-group { font-family: var(--font-body); font-weight: 900; }
+.january .cup-hero .hero-actions { flex-wrap: wrap; }
+.january .cup-note,
+.january .cup-prize-bonus,
+.january .cup-month-plan { border-style: solid; }
+.january .cup-practice { background: var(--white); border-style: solid; }
+.january .cup-practice .cup-practice-art { width: min(66%, 240px); }
+.january .cup-org { padding-block: 32px; }
+@media (min-width: 960px) {
+  .january .cup-hero { padding: 48px 0 40px; }
+  .january .cup-hero-inner { grid-template-columns: 1.3fr .7fr; }
+  .january .cup-hero .hero-facts { margin: 0 0 24px; }
+  .january .cup-card.cup-practice { align-content: center; }
+  .january .cup-rules-art img { width: min(100%, 360px); }
+  .january .cup-practice .cup-card-cat.cup-practice-art { width: min(80%, 250px); }
+}
